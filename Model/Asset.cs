@@ -54,7 +54,7 @@ namespace SatraAsset.Model
         public string? SerialNumber { get; set; }
         [RegularExpression(@"^(۱۴[۰-۹]{2}/(۰[۱-۶]/(۰[۱-۹]|[۱۲][۰-۹]|۳[۰۱])|(۰[۷-۹]|۱۱)/(۰[۱-۹]|[۱۲][۰-۹]|۳۰)|(۱۰|۱۲)/(۰[۱-۹]|[۱۲][۰-۹]|۳۰))|)$",
          ErrorMessage = "فرمت تاریخ صحیح نیست")]
-        [Required(ErrorMessage = "تاریخ خرید را وارد نمایید.")]
+       // [Required(ErrorMessage = "تاریخ خرید را وارد نمایید.")]
         [Display(Name = "تاریخ خرید")]
         public string? PurchaseAt { get; set; }
 
@@ -70,10 +70,13 @@ namespace SatraAsset.Model
 
         [Display(Name = "تاریخ ایجاد")]
         public string? CreatedAt { get; set; }
+        public string? CreatedUser { get; set; }
 
         [Display(Name = "تاریخ آخرین ویرایش")]
         public string? UpdatedAt { get; set; }
+        public string? UpdatedUser { get; set; }
         public bool IsValid { get; set; }=true;
+        public string? DeletedUser { get; set; }
 
         public ICollection<AssetRecipient> AssetPersonels { get; } = new List<AssetRecipient>();
         public ICollection<AssetPropertyValue> AssetProperties { get; set; } = new List<AssetPropertyValue>();

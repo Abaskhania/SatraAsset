@@ -34,7 +34,7 @@
                     <!-- کد اموال -->
                     <div class="col-md-6 mb-3">
                         <label asp-for="Asset.AssetCode" class="form-label"></label>
-                        <input asp-for="Asset.AssetCode"
+                        <input asp-for="Asset.AssetCode" readonly
                                class="form-control"
                                placeholder="کد اموال" />
                         <span asp-validation-for="Asset.AssetCode"
@@ -58,7 +58,7 @@
                     <!-- محل استقرار -->
                     <div class="col-md-6 mb-3">
                         <label asp-for="Asset.Location" class="form-label"></label>
-                       @*  <input asp-for="Asset.Location"
+                        @*  <input asp-for="Asset.Location"
                                class="form-control"
                                placeholder="محل استقرار" /> *@
                         <select asp-for="Asset.LocationID" class="form-control"
@@ -137,103 +137,102 @@
 
                         <input asp-for="Asset.WarrantyExpiryAt"
                                type="text" autocomplete="off" maxlength="10"
-                                oninput="this.value = this.value.replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[d])"
+                               oninput="this.value = this.value.replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[d])"
                                class="input_datepicker form-control" />
                         <span asp-validation-for="Asset.WarrantyExpiryAt"
                               class="text-danger"></span>
                     </div>
-                    
-                     <div class="col-12 mb-3" id="propertycontainer">
+
+                    <div class="col-12 mb-3" id="propertycontainer">
                         <div class="row">
-                        @foreach (var propertyValue in Model.Asset.AssetProperties)
-                        {
-                                    AssetProperty property
-                                            = propertyValue.AssetProperty;
-                                    <div class="col-md-6 mb-3">
+                            @foreach (var propertyValue in Model.Asset.AssetProperties)
+                            {
+                                AssetProperty property
+                                        = propertyValue.AssetProperty;
+                                <div class="col-md-6 mb-3">
 
-                                <label class="form-label">
-                                    @property.Name
+                                    <label class="form-label">
+                                        @property.Name
 
-                                    @if (property.IsRequired)
+                                        @if (property.IsRequired)
+                                        {
+                                            <span class="text-danger">*</span>
+                                        }
+                                    </label>
+
+                                    @switch (property.DataType)
                                     {
-                                        <span class="text-danger">*</span>
-                                    }
-                                </label>
+                                        case PropertyDataType.String:
 
-                                @switch (property.DataType)
-                                {
-                                    case PropertyDataType.String:
+                                            <input type="text"
+                                                   name="PropertyValues[@property.Id]"
+                                                   value="@propertyValue.Value"
+                                                   class="form-control"
+                                            @(property.IsRequired ? "required" : "") />
 
-                                        <input type="text"
-                                               name="PropertyValues[@property.Id]"
-                                               value="@propertyValue.Value"
-                                               class="form-control"
-                                               @(property.IsRequired ? "required" : "") />
+                                            break;
 
-                                        break;
+                                        case PropertyDataType.Number:
 
-                                    case PropertyDataType.Number:
+                                            <input type="number"
+                                                   name="PropertyValues[@property.Id]"
+                                                   value="@propertyValue.Value"
+                                                   class="form-control"
+                                            @(property.IsRequired ? "required" : "") />
 
-                                        <input type="number"
-                                               name="PropertyValues[@property.Id]"
-                                               value="@propertyValue.Value"
-                                               class="form-control"
-                                               @(property.IsRequired ? "required" : "") />
+                                            break;
 
-                                        break;
+                                        case PropertyDataType.Date:
 
-                                    case PropertyDataType.Date:
+                                            <input type="text"
+                                                   name="PropertyValues[@property.Id]"
+                                                   value="@Model.EnglishDigitsToPersian(propertyValue.Value)"
+                                                   oninput="this.value = this.value.replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[d])"
+                                                   maxlength="10"
+                                                   class="form-control input_datepicker "
+                                            @(property.IsRequired ? "required" : "") />
 
-                                        <input type="text"
-                                               name="PropertyValues[@property.Id]"
-                                               value="@Model.EnglishDigitsToPersian(propertyValue.Value)"
-                                                oninput="this.value = this.value.replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[d])"
-                                                maxlength="10"
-                                               class="form-control input_datepicker "
-                                               @(property.IsRequired ? "required" : "") />
+                                            break;
 
-                                        break;
+                                        case PropertyDataType.Boolean:
 
-                                    case PropertyDataType.Boolean:
+                                            <input type="hidden"
+                                                   name="PropertyValues[@property.Id]"
+                                                   value="false" />
 
-                                        <input type="hidden"
-                                               name="PropertyValues[@property.Id]"
-                                               value="false" />
+                                            <input type="checkbox"
+                                                   name="PropertyValues[@property.Id]"
+                                                   value="@propertyValue.Value"
+                                                   class="form-check-input" />
 
-                                        <input type="checkbox"
-                                               name="PropertyValues[@property.Id]"
-                                               value="@propertyValue.Value"
-                                               class="form-check-input" />
+                                            break;
 
-                                        break;
+                                        case PropertyDataType.Select:
 
-                                    case PropertyDataType.Select:
-
-                                        <select name="PropertyValues[@property.Id]"
-                                                class="form-select"
-                                                
+                                            <select name="PropertyValues[@property.Id]"
+                                                    class="form-select"
                                                 @(property.IsRequired ? "required" : "")>
 
-                                            <option value="">
-                                                انتخاب کنید
-                                            </option>
-
-                                            @foreach (var option in property.GetOptions())
-                                            {
-                                                <option value="@option" selected="@(option == propertyValue.Value ? "selected" : null)">
-                                                    @option
+                                                <option value="">
+                                                    انتخاب کنید
                                                 </option>
 
-                                            }
+                                                @foreach (var option in property.GetOptions())
+                                                {
+                                                    <option value="@option" selected="@(option == propertyValue.Value ? "selected" : null)">
+                                                        @option
+                                                    </option>
 
-                                        </select>
+                                                }
 
-                                        break;
-                                }
+                                            </select>
 
-    </div>
-}
-</div>
+                                            break;
+                                    }
+
+                                </div>
+                            }
+                        </div>
                     </div>
                     <!-- توضیحات -->
                     <div class="col-12 mb-3">
@@ -244,6 +243,13 @@
                                   class="form-control"
                                   rows="4"
                                   placeholder="توضیحات"></textarea>
+                    </div>
+                    <div class="col-12
+                        mb-3">
+
+
+                        <input type="hidden" asp-for="Asset.CreatedAt" readonly style="border:none" />
+                        <input type="hidden" asp-for="Asset.CreatedUser" readonly style="border:none" />
                     </div>
 
                 </div>
@@ -272,28 +278,27 @@
     <script src="~/js/persian-date.min.js"></script>
     <script src="~/js/persian-datepicker.min.js"></script>
     <script>
-       const firstCategoryID=@Model.Asset.CategoryID;
-       var firstPropertyHtml="";
-        $(document).ready(function() {
+        const firstCategoryID =@Model.Asset.CategoryID;
+        var firstPropertyHtml = "";
+        $(document).ready(function () {
 
             $(".input_datepicker").pDatepicker({
                 format: "YYYY/MM/DD",
                 autoClose: true,
                 initialValue: false
             });
-            firstPropertyHtml=$("#propertycontainer").html();
+            firstPropertyHtml = $("#propertycontainer").html();
             //alert($("#propertycontainer .row").html().trim()=="");
-            if($("#propertycontainer .row").html().trim()=="")
-            {
-               // alert($("#propertycontainer .row").html()=="");
+            if ($("#propertycontainer .row").html().trim() == "") {
+                // alert($("#propertycontainer .row").html()=="");
                 $("#Asset_CategoryID").change();
             }
         });
 
-        $("#Asset_CategoryID").change(async function(){
-            
+        $("#Asset_CategoryID").change(async function () {
+
             debugger;
-            
+
             const container = $("#propertycontainer");
             const categoryId = this.value;
             if (!categoryId) {
@@ -310,24 +315,24 @@
                     const response = await fetch(
                         `/Assets/Create?handler=Properties&categoryId=${categoryId}`
                     );
-                
+
                     if (!response.ok) {
                         throw new Error("خطا در دریافت اطلاعات");
                     }
 
                     const html = await response.text();
                     //$(html).insertBefore("#propertycontainer");
-                    $("#propertycontainer").html( html);
+                    $("#propertycontainer").html(html);
                 }
                 // else
                 // {
                 //     $("#propertycontainer").html( firstPropertyHtml);
                 // }
                 $(".input_datepicker").pDatepicker({
-                format: "YYYY/MM/DD",
-                autoClose: true,
-                initialValue: false
-            });   
+                    format: "YYYY/MM/DD",
+                    autoClose: true,
+                    initialValue: false
+                });
             }
             catch (error) {
 
@@ -335,8 +340,8 @@
 
                 container.innerHTML =
                     `<div class="text-danger">
-                        خطا در دریافت ویژگی‌های Asset
-                     </div>`;
+                                                                        خطا در دریافت ویژگی‌های Asset
+                                                                     </div>`;
             }
 
 

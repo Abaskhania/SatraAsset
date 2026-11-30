@@ -11,7 +11,7 @@ using System.Globalization;
 
 namespace SatraAsset.Pages.Assets
 {
-    [Authorize(Roles="Admin")]
+    [Authorize(Roles="Admin,IT")]
     public class DetailsModel(ApplicationDBContext context) : PageModel
     {
         private readonly ApplicationDBContext _context = context;

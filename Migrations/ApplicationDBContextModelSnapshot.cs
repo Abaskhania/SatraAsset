@@ -41,9 +41,18 @@ namespace SatraAsset.Migrations
                     b.Property<string>("CreatedAt")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("CreatedUser")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("DeletedUser")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Description")
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
+
+                    b.Property<bool>("IsValid")
+                        .HasColumnType("bit");
 
                     b.Property<int>("LocationID")
                         .HasColumnType("int");
@@ -62,11 +71,10 @@ namespace SatraAsset.Migrations
                         .HasColumnType("nvarchar(200)");
 
                     b.Property<string>("PurchaseAt")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<decimal>("PurchasePrice")
-                        .HasColumnType("decimal(18,2)");
+                    b.Property<long>("PurchasePrice")
+                        .HasColumnType("bigint");
 
                     b.Property<string>("SerialNumber")
                         .HasMaxLength(100)
@@ -76,6 +84,9 @@ namespace SatraAsset.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("UpdatedAt")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("UpdatedUser")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("WarrantyExpiryAt")
@@ -218,6 +229,38 @@ namespace SatraAsset.Migrations
                     b.HasIndex("ParentID");
 
                     b.ToTable("Categories");
+                });
+
+            modelBuilder.Entity("SatraAsset.Model.MyAssetCode", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AssetCode")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("AssetRoom")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int>("LocationID")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Username")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LocationID");
+
+                    b.ToTable("MyAssetCodes");
                 });
 
             modelBuilder.Entity("SatraAsset.Model.Personel", b =>
@@ -419,6 +462,17 @@ namespace SatraAsset.Migrations
                         .HasForeignKey("ParentID");
 
                     b.Navigation("Parent");
+                });
+
+            modelBuilder.Entity("SatraAsset.Model.MyAssetCode", b =>
+                {
+                    b.HasOne("SatraAsset.Model.ServiceLocation", "Location")
+                        .WithMany()
+                        .HasForeignKey("LocationID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Location");
                 });
 
             modelBuilder.Entity("SatraAsset.Model.Personel", b =>

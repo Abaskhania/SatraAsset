@@ -30,7 +30,7 @@
     <div class="card mb-4">
         <div class="card-body">
 
-            <form method="get">
+            <form method="post">
 
                 <div class="row g-3">
 
@@ -42,7 +42,7 @@
 
                         <input asp-for="Search"
                                class="form-control"
-                               placeholder="نام، کد اموال یا شماره سریال..." />
+                               placeholder=" نام اموال، کد اموال یا شماره سریال،مشخصات تحویل گیرنده..." />
                     </div>
 
                     <!-- Status -->
@@ -65,16 +65,59 @@
                     <!-- Buttons -->
                     <div class="col-md-4 d-flex align-items-end gap-2">
 
-                        <button type="submit"
+                        @* <button type="submit" asp-page-handler="Search"
+                                class="btn btn-primary">
+                            <i class="bi bi-search"></i>
+                            جستجو
+                        </button>
+                       
+                        <button type="submit" asp-page-handler="Excell" class="btn btn-success">Excell</button> *@
+                        @* <a asp-page="./Index"
+                           class="btn btn-outline-secondary">
+                            پاک کردن
+                        </a> *@
+
+                    </div>
+                    <div class="col-md-5 mb-3">
+                        <label asp-for="LocationID" class="form-label"></label>
+                        @*  <input asp-for="Asset.Location"
+                               class="form-control"
+                               placeholder="محل استقرار" /> *@
+                        <select asp-for="LocationID" class="form-control"
+                                asp-items="@Model.AssetLocations">
+                            <option value="">-- انتخاب محل استقرار --</option>
+                        </select>
+                        <span asp-validation-for="LocationID"
+                              class="text-danger"></span>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label asp-for="CategoryID" class="form-label"></label>
+                        @* <input asp-for="Asset.Category"
+                               class="form-control"
+                               placeholder="دسته‌بندی" /> *@
+                        <select asp-for="CategoryID" class="form-control"
+                                asp-items="@Model.AssetCategories">
+                            <option value="">-- انتخاب دسته بندی --</option>
+                        </select>
+                        <span asp-validation-for="CategoryID"
+                              class="text-danger"></span>
+                    </div>
+
+                    <!-- محل استقرار -->
+                    <div class="col-md-4 mb-3"></div>
+                    <div class="col-md-12 mb-3">
+
+                        <button type="submit" asp-page-handler="Search"
                                 class="btn btn-primary">
                             <i class="bi bi-search"></i>
                             جستجو
                         </button>
 
-                        <a asp-page="./Index"
+                        <button type="submit" asp-page-handler="Excell" class="btn btn-success">Excell</button>
+                        @* <a asp-page="./Index"
                            class="btn btn-outline-secondary">
                             پاک کردن
-                        </a>
+                        </a> *@
 
                     </div>
 
@@ -114,7 +157,7 @@
                             <th>دسته‌بندی</th>
                             <th>محل استقرار</th>
                             <th>شماره سریال</th>
-                            <th>قیمت خرید</th>
+                           @*  <th>قیمت خرید</th> *@
                             <th>وضعیت</th>
                             <th class="text-center">عملیات</th>
                         </tr>
@@ -152,13 +195,13 @@
                                         @asset.Location.Name
                                     </td>
 
-                                    <td>
+                                     <td>
                                         @asset.SerialNumber
                                     </td>
-
+@*
                                     <td>
                                         @asset.PurchasePrice.ToString("N0")
-                                    </td>
+                                    </td> *@
 
                                     <td>
                                         @switch (asset.Status)
@@ -214,14 +257,16 @@
                                                 <i class="bi bi-pencil"></i>
 
                                             </a>
+                                            @if (User.IsInRole("Admin"))
+                                            {
+                                                <a asp-page="./Delete"
+                                                asp-route-id="@asset.Id"
+                                                class="btn btn-sm btn-outline-danger"
+                                                title="حذف">
+                                                    <i class="bi bi-trash"></i>
 
-                                            <a asp-page="./Delete"
-                                               asp-route-id="@asset.Id"
-                                               class="btn btn-sm btn-outline-danger"
-                                               title="حذف">
-                                                <i class="bi bi-trash"></i>
-
-                                            </a>
+                                                </a>
+                                            }
 
                                         </div>
 
@@ -266,7 +311,9 @@
                                    asp-page="./Index"
                                    asp-route-pagenumber="@(Model.currentPage - 1)"
                                    asp-route-status="@(Model.Status)"
-                                   asp-route-search="@(Model.Search)">
+                                   asp-route-search="@(Model.Search)"
+                                   asp-route-locationid="@(Model.LocationID)"
+                                   asp-route-categoryid="@(Model.CategoryID)">
                                     &lt;
                                 </a>
                             </li>
@@ -321,7 +368,9 @@
                                     <a class="page-link"
                                        asp-route-pagenumber="@pageNumber"
                                        asp-route-status="@(Model.Status)"
-                                       asp-route-search="@(Model.Search)">
+                                       asp-route-search="@(Model.Search)"
+                                    asp-route-locationid="@(Model.LocationID)"
+                                   asp-route-categoryid="@(Model.CategoryID)">
                                         @pageNumber
                                     </a>
                                 </li>
@@ -334,7 +383,9 @@
                                    asp-page="./Index"
                                    asp-route-pagenumber="@(Model.currentPage + 1)"
                                    asp-route-status="@(Model.Status)"
-                                   asp-route-search="@(Model.Search)">
+                                   asp-route-search="@(Model.Search)"
+                                asp-route-locationid="@(Model.LocationID)"
+                                   asp-route-categoryid="@(Model.CategoryID)">
 
                                     &gt;
                                 </a>

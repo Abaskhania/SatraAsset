@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Diagnostics;
@@ -15,7 +16,26 @@ namespace SatraAsset.Pages
         public void OnGet()
         {
             RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier;
+            var feature = HttpContext.Features
+                .Get<IExceptionHandlerPathFeature>();
+
+            if (feature?.Error != null)
+            {
+                _logger.LogError(
+                    feature.Error,
+                    "Unhandled exception at {Path}",
+                    feature.Path);
+            }
         }
+
+        private readonly ILogger<ErrorModel> _logger;
+
+        public ErrorModel(ILogger<ErrorModel> logger)
+        {
+            _logger = logger;
+        }
+
+        
     }
 
 }

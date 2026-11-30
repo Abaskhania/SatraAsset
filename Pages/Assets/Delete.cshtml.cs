@@ -1,15 +1,17 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using SatraAsset.Data;
 using SatraAsset.Model;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace SatraAsset.Pages.Assets
 {
+    [Authorize(Roles = "Admin")]
     public class DeleteModel : PageModel
     {
         private readonly SatraAsset.Data.ApplicationDBContext _context;
@@ -50,6 +52,7 @@ namespace SatraAsset.Pages.Assets
 
             var asset = await _context.Assets.FindAsync(id);
             asset.IsValid = false;
+            asset.DeletedUser = User.Identity.Name;                                                     
             if (asset != null)
             {
                 //_context.Attach(Asset).State = EntityState.Modified;

@@ -8,7 +8,7 @@ using System.Globalization;
 
 namespace SatraAsset.Pages.Assets
 {
-    [Authorize]
+    [Authorize(Roles = "Admin,IT")]
     public class CreateModel : PageModel
     {
         private readonly ApplicationDBContext _context;
@@ -49,12 +49,21 @@ namespace SatraAsset.Pages.Assets
 
                 return Page();
             }
-
+            if (_context.Assets.Any(a => a.AssetCode == Asset.AssetCode & a.Status==AssetStatus.Active & a.IsValid==true))
+            {
+                AssetCategories = new SelectList(_context.Categories, nameof(Category.Id), nameof(Category.Name), Asset.CategoryID);
+                AssetLocations = new SelectList(_context.ServiceLocations.OrderBy(s => s.ParentID).ThenBy(s => s.Id), nameof(ServiceLocation.Id), nameof(ServiceLocation.Name), Asset.LocationID);
+                ModelState.AddModelError("","شماره اموال تکراری است");
+                return Page();
+            }
             PersianCalendar pc = new PersianCalendar();
             DateTime CurrentDate = DateTime.Now;
             Asset.CreatedAt = $"{pc.GetYear(CurrentDate)}/{pc.GetMonth(CurrentDate):00}/{pc.GetDayOfMonth(CurrentDate):00}" + $" {pc.GetHour(CurrentDate):00}:{pc.GetMinute(CurrentDate):00}";
-            Asset.PurchaseAt =  PersianDigitsToEnglish(Asset.PurchaseAt);
-            Asset.WarrantyExpiryAt = PersianDigitsToEnglish(Asset.WarrantyExpiryAt);
+            Asset.CreatedUser = User.Identity.Name;
+            if(!String.IsNullOrEmpty(Asset.PurchaseAt))
+                Asset.PurchaseAt =  PersianDigitsToEnglish(Asset.PurchaseAt);
+            if (!String.IsNullOrEmpty(Asset.WarrantyExpiryAt))
+                Asset.WarrantyExpiryAt = PersianDigitsToEnglish(Asset.WarrantyExpiryAt);
 
 
             _context.Assets.Add(Asset);

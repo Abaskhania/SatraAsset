@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.EntityFrameworkCore;
 using SatraAsset.Data;
 
@@ -16,6 +17,11 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         options.ExpireTimeSpan = TimeSpan.FromMinutes(50);
         options.AccessDeniedPath = "/account/AccessDenied";
     });
+builder.Services
+    .AddDataProtection()
+    .PersistKeysToFileSystem(
+        new DirectoryInfo(@"C:\AppData\DataProtection-Keys"))
+    .SetApplicationName("SatraAsset");
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
