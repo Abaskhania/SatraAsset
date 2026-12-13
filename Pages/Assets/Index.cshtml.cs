@@ -1,4 +1,5 @@
 using ClosedXML.Excel;
+using DocumentFormat.OpenXml.InkML;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -29,7 +30,7 @@ namespace SatraAsset.Pages.Assets
         [BindProperty(SupportsGet = true)]
         public string? Search { get; set; }
         [BindProperty(SupportsGet = true)]
-        [Display(Name ="محل استقرار")]
+        [Display(Name = "محل خدمت")]
         public int? LocationID { get; set; }
         [BindProperty(SupportsGet = true)]
         [Display(Name = "دسته بندی")]
@@ -45,6 +46,10 @@ namespace SatraAsset.Pages.Assets
         {
             AssetCategories = new SelectList(_context.Categories.OrderBy(t => t.Name), nameof(Category.Id), nameof(Category.Name),CategoryID);
             AssetLocations = new SelectList(_context.ServiceLocations.OrderBy(s => s.Name), nameof(ServiceLocation.Id), nameof(ServiceLocation.Name),LocationID);
+            
+            
+
+            
             var query = _context.Assets
                 .Include(s=>s.Category)
                 .Include(s=>s.Location) 
@@ -57,15 +62,17 @@ namespace SatraAsset.Pages.Assets
             if (!string.IsNullOrWhiteSpace(Search))
             {
                 Search = Search.Trim();
-
+                
                 query = query.Where(x =>
                     x.Name.Contains(Search) ||
                     x.AssetCode.Contains(Search) ||
                     (x.SerialNumber != null &&
                      x.SerialNumber.Contains(Search)) ||
                      x.AssetProperties.Any(t=>t.Value.Contains(Search))||
-                     x.AssetPersonels.Any(t=>t.ReturnAt=="" && (t.Personel.ClerkID.ToString()== Search ||t.Personel.NCD== Search || t.Personel.Family.Contains(Search)))
+                     x.AssetPersonels.Any(t=>t.ReturnAt=="" && (t.Personel.ClerkID.ToString()== Search ||t.Personel.NCD== Search || t.Personel.Family.Contains(Search))) 
+                     
                      );
+                
             }
 
             //query = query.Where(t => t.AssetProperties.Any(x => x.Value.Contains(Search)));
@@ -103,6 +110,7 @@ namespace SatraAsset.Pages.Assets
         }
         public async Task OnPostAsync(int pagenumber = 1)
         {
+            pagenumber = 1;
             AssetCategories = new SelectList(_context.Categories.OrderBy(t => t.Name), nameof(Category.Id), nameof(Category.Name),CategoryID);
             AssetLocations = new SelectList(_context.ServiceLocations.OrderBy(s => s.Name), nameof(ServiceLocation.Id), nameof(ServiceLocation.Name),LocationID);
 
@@ -117,6 +125,7 @@ namespace SatraAsset.Pages.Assets
             // Search
             if (!string.IsNullOrWhiteSpace(Search))
             {
+                
                 Search = Search.Trim();
 
                 query = query.Where(x =>
@@ -219,7 +228,7 @@ namespace SatraAsset.Pages.Assets
             worksheet.Cell(1, 1).Value = "کد اموال";
             worksheet.Cell(1, 2).Value = "نام اموال";
             worksheet.Cell(1, 3).Value = "دسته بندی";
-            worksheet.Cell(1, 4).Value = "محل استقرار";
+            worksheet.Cell(1, 4).Value = "محل خدمت";
             worksheet.Cell(1, 5).Value = "شماره سریال";
 
 

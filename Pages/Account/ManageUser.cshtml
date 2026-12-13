@@ -35,6 +35,7 @@
                 </td>
                 <td>
                     @user.Username
+                    @user.Personel!.FullName
                 </td>
                 <td>
                     <a class="link-primary"  asp-area="" asp-page="ResetPassword" asp-route-id="@user.ID.ToString()">بازنشانی رمز عبور</a>&nbsp;| &nbsp;

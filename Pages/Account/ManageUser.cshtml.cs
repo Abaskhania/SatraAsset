@@ -19,7 +19,7 @@ namespace SatraAsset.Pages.Account
         public IList<SatraUser> satraUsers { get; set; }
         public void OnGet()
         {
-            this.satraUsers = _context.SatraUser.AsNoTracking().ToList();
+            this.satraUsers = _context.SatraUser.Include(t=>t.Personel).AsNoTracking().ToList();
         }
         public IActionResult OnGetChangeState(int id)
         {

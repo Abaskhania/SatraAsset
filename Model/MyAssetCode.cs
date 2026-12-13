@@ -17,13 +17,16 @@ namespace SatraAsset.Model
         [MaxLength(100)]
         [Display(Name = "اتاق اموال")]
         public string AssetRoom{ get; set; } = string.Empty;
-        [Display(Name = "محل استقرار")]
+        [Display(Name = "محل خدمت")]
         public ServiceLocation? Location { get; set; }
 
-        [Required(ErrorMessage = "لطفا محل استقرار اموال را وارد نمایید")]
-        [Display(Name = "کد محل استقرار")]
+        [Required(ErrorMessage = "لطفا محل خدمت اموال را وارد نمایید")]
+        [Display(Name = "کد محل خدمت")]
         public int LocationID { get; set; }
         public string Username { get; set; } = string.Empty;
+        public string CreateAt { get; set; } = string.Empty;
+        public Personel Personel  { get; set; }
+        public int PersonelID { get; set; }
 
     }
 }

@@ -12,7 +12,7 @@ namespace SatraAsset.Model
 
         [Required]
         [MaxLength(200)]
-        [Display(Name = "نام محل استقرار")]
+        [Display(Name = "نام محل خدمت")]
         public string Name { get; set; } = string.Empty;
 
         public ServiceLocation Parent { get; set; }

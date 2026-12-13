@@ -16,6 +16,8 @@ namespace SatraAsset.Data
         public DbSet<UserLoginLog> UserLoginLogs { get; set; }
         public DbSet<AssetProperty> AssetProperties { get; set; }
         public DbSet<AssetPropertyValue> AssetPropertyValues { get; set; }
+        public DbSet<AssetRecipient> AssetRecipient { get; set; }
+
         public DbSet<MyAssetCode> MyAssetCodes { get; set; }
 
         public ApplicationDBContext(DbContextOptions<ApplicationDBContext> options):base(options)

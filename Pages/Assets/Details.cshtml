@@ -27,7 +27,7 @@
                         <input asp-for="Asset.Name" readonly
                                class="form-control bg-light"
                                placeholder="نام مال را وارد کنید" />
-                       
+
                     </div>
 
                     <!-- کد اموال -->
@@ -36,16 +36,16 @@
                         <input asp-for="Asset.AssetCode" readonly
                                class="form-control bg-light"
                                placeholder="کد اموال" />
-                       
+
                     </div>
 
                     <!-- دسته بندی -->
                     <div class="col-md-6 mb-3">
                         <label asp-for="Asset.Category" class="form-label"></label>
-                         <input asp-for="Asset.Category.Name" readonly
+                        <input asp-for="Asset.Category.Name" readonly
                                class="form-control bg-light"
-                               placeholder="دسته‌بندی" /> 
-                       @*  <select asp-for="Asset.CategoryID" class="form-control" 
+                               placeholder="دسته‌بندی" />
+                        @*  <select asp-for="Asset.CategoryID" class="form-control" 
                                 asp-items="@Model.AssetCategories">
                             <option value="">-- انتخاب دسته بندی --</option>
                         </select> *@
@@ -57,18 +57,23 @@
                         <label asp-for="Asset.Location" class="form-label"></label>
                         <input asp-for="Asset.Location.Name" readonly
                                class="form-control bg-light"
-                               placeholder="محل استقرار" />
+                               placeholder="محل خدمت" />
                         @* <select asp-for="Asset.LocationID" class="form-control" 
                                 asp-items="@Model.AssetLocations">
                             <option value="">-- انتخاب محل استقرار --</option>
                         </select> *@
+                        @if (@Model.SelfDeclarationAsset != null)
+                            {
+                            <span class="badge bg-warning" title="محل خدمت خود اظهاری">@Model.SelfDeclarationAsset.Location.Name</span>
+                                <span class="badge bg-warning" title="اتاق در خود اظهاری">@Model.SelfDeclarationAsset.AssetRoom</span>
+                            }
                         
                     </div>
 
                     <!-- تولید کننده -->
                     <div class="col-md-6 mb-3">
                         <label asp-for="Asset.Manufacturer" class="form-label"></label>
-                        <input asp-for="Asset.Manufacturer" readonly 
+                        <input asp-for="Asset.Manufacturer" readonly
                                class="form-control bg-light"
                                placeholder="تولیدکننده" />
                     </div>
@@ -76,7 +81,7 @@
                     <!-- مدل -->
                     <div class="col-md-6 mb-3">
                         <label asp-for="Asset.Model" class="form-label"></label>
-                        <input asp-for="Asset.Model"  readonly
+                        <input asp-for="Asset.Model" readonly
                                class="form-control bg-light"
                                placeholder="مدل" />
                     </div>
@@ -84,7 +89,7 @@
                     <!-- شماره سریال -->
                     <div class="col-md-6 mb-3">
                         <label asp-for="Asset.SerialNumber" class="form-label"></label>
-                        <input asp-for="Asset.SerialNumber"  readonly
+                        <input asp-for="Asset.SerialNumber" readonly
                                class="form-control bg-light"
                                placeholder="شماره سریال" />
                     </div>
@@ -94,7 +99,7 @@
                         <label asp-for="Asset.Status" class="form-label"></label>
 
                         <select asp-for="Asset.Status" disabled
-                                 asp-items="Html.GetEnumSelectList<AssetStatus>()"
+                                asp-items="Html.GetEnumSelectList<AssetStatus>()"
                                 class="form-select bg-light">
                         </select>
 
@@ -107,7 +112,7 @@
                         <input asp-for="Asset.PurchaseAt" readonly
                                type="text" autocomplete="off"
                                class="input_datepicker form-control bg-light" />
-                       
+
                     </div>
 
                     <!-- قیمت خرید -->
@@ -118,7 +123,7 @@
                                step="0.01"
                                class="form-control bg-light"
                                placeholder="قیمت خرید" />
-                        
+
                     </div>
 
                     <!-- گارانتی -->
@@ -127,10 +132,31 @@
                                class="form-label"></label>
 
                         <input asp-for="Asset.WarrantyExpiryAt" readonly
-                               type="text" autocomplete="off" 
+                               type="text" autocomplete="off"
                                class="input_datepicker form-control bg-light" />
-                        
+
                     </div>
+                    <div class="col-md-6 mb-3 d-flex gap-2">
+
+
+                        <select asp-for="PersonelID" class="form-control"
+                                asp-items="@Model.AssetRecipient">
+                            <option value="">-- انتخاب تحویل گیرنده --</option>
+                        </select>
+                        <span asp-validation-for="Asset.LocationID"
+                              class="text-danger"></span>
+                        <button type="submit"
+                                class="btn btn-primary">
+                            ثبت
+                        </button>
+
+                        <a asp-page="./Index"
+                           class="btn btn-secondary">
+                            انصراف
+                        </a>
+                        <span class="text-danger">@Model.Result</span>
+                    </div>
+
                     @foreach (var property in Model.Asset!.AssetProperties)
                     {
                         <div class="col-md-6 mb-3">
@@ -145,7 +171,7 @@
        
                         </div>
                     }
-                   
+
                     <!-- توضیحات -->
                     <div class="col-12 mb-3">
                         <label asp-for="Asset.Description"
@@ -157,10 +183,18 @@
                                   placeholder="توضیحات"></textarea>
                     </div>
                     <!-- تحویل گیرنده -->
-       
-                    <div class="col-12 mb-3">
-                        
-                        
+
+                    <div class="col-12 mb-3  ">
+                        <p class="alert alert-light">
+                            ثبت، کاربر:
+                            &nbsp;<label class="fw-bold">@Model.Asset.CreatedUser</label>
+                            تاریخ:
+                            &nbsp;<label class="fw-bold">@Model.Asset.CreatedAt</label>
+                            آخرین بروزرسانی، کاربر:
+                            &nbsp;<label class="fw-bold">@Model.Asset.UpdatedUser</label>
+                            تاریخ:
+                            &nbsp;<label class="fw-bold">@Model.Asset.UpdatedAt</label>
+                        </p>
                     </div>
 
                 </div>
@@ -168,126 +202,136 @@
                 <hr />
 
                 <div class="d-flex gap-2">
-                    شماره کارمندی یا کد ملی:
-                    <input asp-for="Pers_NCD" maxlength="10"
-                               type="number" autocomplete="off" 
-                               class=" form-control" />
-                    <button type="submit"
-                            class="btn btn-primary">
-                        ثبت تحویل گیرنده
-                    </button>
-
-                    <a asp-page="./Index"
-                       class="btn btn-secondary">
-                        انصراف
-                    </a>
-                    <span class="text-danger">@Model.Result</span>
-
                 </div>
 
             </form>
         </div>
     </div>
     <br />
-                 <div class="card">
+    <div class="card">
         <div class="card-header">
             <h5 class="mb-0">تاریخچه تحویل اموال</h5>
         </div>
-                    <div class="row">
-                    <div class="col-12 mb-3">
-                        <h3></h3>                        
-                        <br />
-                        <table style="width:90%;margin:auto" class="table table-hover align-middle  ">
+        <div class="row">
+            <div class="col-12 mb-3">
+                <h3></h3>
+                <br />
+                <table style="width:90%;margin:auto" class="table table-hover align-middle  ">
 
                     <thead class="table-light">
                         <tr>
                             <th>#</th>
-                            <th>کد ملی</th>
+                            @* <th>کد ملی</th> *@
                             <th> شماره کارمندی</th>
                             <th>نام </th>
                             <th>‌نام خانوادگی</th>
                             <th>‌تاریخ تحویل </th>
-                            
-                            
+                            <th>‌تاریخ بازگشت </th>
+                            <th> وضعیت </th>
+
+
                         </tr>
                     </thead>
-                     <tbody>
-                    @if (Model.Asset!.AssetPersonels.Any())
-                    {
-                        var row = 1;
+                    <tbody>
+                        @if (Model.Asset!.AssetPersonels.Any())
+                        {
+                            var row = 1;
 
-                        foreach (var Recipient in Model.Asset.AssetPersonels)
+                            foreach (var Recipient in Model.Asset.AssetPersonels)
+                            {
+                                <tr >
+
+                                    <td>
+                                        @row
+                                    </td>
+
+                                   @*  <td >
+                                        <span class="fw-semibold">
+                                            @Recipient.Personel.NCD
+                                        </span>
+                                    </td> *@
+
+                                    <td>
+                                        @Recipient.Personel.ClerkID
+                                    </td>
+
+                                    <td>
+                                        @Recipient.Personel.Name
+                                    </td>
+
+                                    <td>
+                                        @Recipient.Personel.Family
+                                    </td>
+
+                                    <td>
+                                        @Recipient.CreateAt
+                                    </td>
+                                    <td>
+                                        @Recipient.ReturnAt
+                                    </td>
+                                    <td>
+                                        @if (@Recipient.IsSelfDeclaration)
+                                        {
+
+                                            <span class="badge bg-warning">خود اظهاری</span>
+                                            
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-success"> تایید سیستم</span>
+                                        }
+                                    </td>
+                                </tr>
+
+                                row++;
+                            }
+                        }
+                        else
                         {
                             <tr>
+                                <td colspan="6"
+                                    class="text-center py-5">
 
-                                <td>
-                                    @row
-                                </td>
+                                    <div class="text-muted">
 
-                                <td>
-                                    <span class="fw-semibold">
-                                        @Recipient.Personel.NCD
-                                    </span>
-                                </td>
+                                        <i class="bi bi-inbox fs-1"></i>
 
-                                <td>
-                                    @Recipient.Personel.ClerkID
-                                </td>
+                                        <div class="mt-2">
+                                            موردی برای نمایش وجود ندارد.
+                                        </div>
 
-                                <td>
-                                    @Recipient.Personel.Name
-                                </td>
-
-                                <td>
-                                    @Recipient.Personel.Family
-                                </td>
-
-                                <td>
-                                    @Recipient.CreateAt
-                                </td>
-                            </tr>
-
-                            row++;
-                        }
-                    }
-                    else
-                    {
-                        <tr>
-                            <td colspan="6"
-                                class="text-center py-5">
-
-                                <div class="text-muted">
-
-                                    <i class="bi bi-inbox fs-1"></i>
-
-                                    <div class="mt-2">
-                                        موردی برای نمایش وجود ندارد.
                                     </div>
 
-                                </div>
-
-                            </td>
-                        </tr>
-                    }
+                                </td>
+                            </tr>
+                        }
                     </tbody>
-                    </table>
-                    </div>
-                    </div>
-                    </div>
+                </table>
+            </div>
+        </div>
+    </div>
 </div>
 <link href="~/css/persian-datepicker.min.css" rel="stylesheet" />
+<link href="~/css/select2.min.css"
+      rel="stylesheet" />
 @section Scripts {
-    
+
     <script src="~/js/persian-date.min.js"></script>
     <script src="~/js/persian-datepicker.min.js"></script>
+    <script src="~/js/select2.min.js"></script>
     <script>
-        $(document).ready(function() {
+        $(document).ready(function () {
 
             // $(".input_datepicker").pDatepicker({
             //     format: "YYYY/MM/DD",
             //     autoClose: true,
             //     initialValue: false
-            // });           
+            // });
+            $('#PersonelID').select2({
+                placeholder: 'انتخاب  تحویل گیرنده',
+                allowClear: true,
+                width: '100%'
+            });
         });
     </script>
 }

@@ -8,10 +8,10 @@
         public string NCD { get; set; }
         public string Name { get; set; }
         public string Family { get; set; }
-
+        public string FullName { get; set; }
         public ServiceLocation Location { get; set; }
 
-        public ICollection<AssetRecipient> AssetPersonels { get; } = new List<AssetRecipient>();
+        public virtual ICollection<AssetRecipient> AssetPersonels { get; } = [];
         //public ICollection<Asset> Assets { get; } = new List<Asset>();
 
     }

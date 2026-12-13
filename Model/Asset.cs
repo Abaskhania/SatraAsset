@@ -34,11 +34,11 @@ namespace SatraAsset.Model
         public int CategoryID { get; set; }
 
         
-        [Display(Name = "محل استقرار")]
+        [Display(Name = "محل خدمت")]
         public ServiceLocation? Location { get; set; }
 
         [Required(ErrorMessage = "لطفا محل استقرار اموال را وارد نمایید")]
-        [Display(Name = "کد محل استقرار")]
+        [Display(Name = "کد محل خدمت")]
         public int LocationID { get; set; }
 
         [MaxLength(100)]
@@ -78,7 +78,7 @@ namespace SatraAsset.Model
         public bool IsValid { get; set; }=true;
         public string? DeletedUser { get; set; }
 
-        public ICollection<AssetRecipient> AssetPersonels { get; } = new List<AssetRecipient>();
+        public virtual ICollection<AssetRecipient> AssetPersonels { get; } = [];//= new List<AssetRecipient>();
         public ICollection<AssetPropertyValue> AssetProperties { get; set; } = new List<AssetPropertyValue>();
         //public ICollection<Personel> Personels { get; } = new List<Personel>();
     }

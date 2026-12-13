@@ -24,6 +24,7 @@
             <i class="bi bi-plus-lg"></i>
             ثبت مال جدید
         </a>
+       
     </div>
 
     <!-- Search & Filter -->
@@ -85,7 +86,7 @@
                                placeholder="محل استقرار" /> *@
                         <select asp-for="LocationID" class="form-control"
                                 asp-items="@Model.AssetLocations">
-                            <option value="">-- انتخاب محل استقرار --</option>
+                            <option value="">-- انتخاب محل خدمت --</option>
                         </select>
                         <span asp-validation-for="LocationID"
                               class="text-danger"></span>
@@ -107,7 +108,7 @@
                     <div class="col-md-4 mb-3"></div>
                     <div class="col-md-12 mb-3">
 
-                        <button type="submit" asp-page-handler="Search"
+                        <button type="submit" 
                                 class="btn btn-primary">
                             <i class="bi bi-search"></i>
                             جستجو
@@ -155,7 +156,7 @@
                             <th>کد اموال</th>
                             <th>نام مال</th>
                             <th>دسته‌بندی</th>
-                            <th>محل استقرار</th>
+                            <th>محل خدمت</th>
                             <th>شماره سریال</th>
                            @*  <th>قیمت خرید</th> *@
                             <th>وضعیت</th>
@@ -243,7 +244,8 @@
                                         <div class="btn-group">
 
                                             <a asp-page="./Details"
-                                               asp-route-id="@asset.Id"
+                                               asp-route-id="@asset.Id" 
+                                               target="_blank"
                                                class="btn btn-sm btn-outline-info"
                                                title="جزئیات">
                                                 <i class="bi bi-eye"></i>
@@ -252,6 +254,7 @@
 
                                             <a asp-page="./Edit"
                                                asp-route-id="@asset.Id"
+                                               target="_blank"
                                                class="btn btn-sm btn-outline-primary"
                                                title="ویرایش">
                                                 <i class="bi bi-pencil"></i>
@@ -260,7 +263,7 @@
                                             @if (User.IsInRole("Admin"))
                                             {
                                                 <a asp-page="./Delete"
-                                                asp-route-id="@asset.Id"
+                                                asp-route-id="@asset.Id"                                                
                                                 class="btn btn-sm btn-outline-danger"
                                                 title="حذف">
                                                     <i class="bi bi-trash"></i>

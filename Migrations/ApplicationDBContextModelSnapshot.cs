@@ -181,6 +181,9 @@ namespace SatraAsset.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<bool>("IsSelfDeclaration")
+                        .HasColumnType("bit");
+
                     b.Property<bool>("IsVerif")
                         .HasColumnType("bit");
 
@@ -249,7 +252,14 @@ namespace SatraAsset.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
+                    b.Property<string>("CreateAt")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("LocationID")
+                        .HasColumnType("int");
+
+                    b.Property<int>("PersonelID")
                         .HasColumnType("int");
 
                     b.Property<string>("Username")
@@ -259,6 +269,8 @@ namespace SatraAsset.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("LocationID");
+
+                    b.HasIndex("PersonelID");
 
                     b.ToTable("MyAssetCodes");
                 });
@@ -275,6 +287,10 @@ namespace SatraAsset.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("Family")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FullName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -472,7 +488,15 @@ namespace SatraAsset.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("SatraAsset.Model.Personel", "Personel")
+                        .WithMany()
+                        .HasForeignKey("PersonelID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.Navigation("Location");
+
+                    b.Navigation("Personel");
                 });
 
             modelBuilder.Entity("SatraAsset.Model.Personel", b =>

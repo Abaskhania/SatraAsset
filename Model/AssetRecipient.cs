@@ -12,7 +12,7 @@ namespace SatraAsset.Model
         public int PersonelId { get; set; }
         public Asset Asset { get; set; } 
         public Personel Personel { get; set; }
-
+        public bool IsSelfDeclaration { get; set; } = false;
         public bool IsVerif { get; set; } = false;
         public string VerifDate { get; set; } = "";
         public string VerifUser { get; set; } = "";

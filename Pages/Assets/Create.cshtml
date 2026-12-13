@@ -64,7 +64,7 @@
                                placeholder="محل استقرار" /> *@
                         <select asp-for="Asset.LocationID" class="form-control"
                                 asp-items="@Model.AssetLocations">
-                            <option value="">-- انتخاب محل استقرار --</option>
+                            <option value="">-- انتخاب محل خدمت --</option>
                         </select>
                         <span asp-validation-for="Asset.LocationID"
                               class="text-danger"></span>
@@ -140,6 +140,16 @@
                         <span asp-validation-for="Asset.WarrantyExpiryAt"
                               class="text-danger"></span>
                     </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="PesonelID" class="form-label">تحویل گیرنده</label>
+                        
+                        <select asp-for="PesonelID" class="form-control"
+                                asp-items="@Model.AssetRecipient">
+                            <option value="">-- انتخاب تحویل گیرنده --</option>
+                        </select>
+                        <span asp-validation-for="Asset.LocationID"
+                              class="text-danger"></span>
+                    </div>
 
                     <div class="col-12 mb-3" id="propertycontainer">
                         
@@ -163,9 +173,12 @@
                 <div class="d-flex gap-2">
                     <button type="submit"
                             class="btn btn-primary">
-                        ثبت مال
+                        ثبت تجهیزات فنی
                     </button>
-
+                    @* <button type="submit" asp-page-handler="Recipient"
+                            class="btn btn-primary">
+                        ثبت مال و تحویل گیرنده
+                    </button> *@
                     <a asp-page="./Index"
                        class="btn btn-secondary">
                         انصراف
@@ -177,10 +190,13 @@
     </div>
 </div>
 <link href="~/css/persian-datepicker.min.css" rel="stylesheet" />
+<link href="~/css/select2.min.css"
+      rel="stylesheet" />
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
     <script src="~/js/persian-date.min.js"></script>
     <script src="~/js/persian-datepicker.min.js"></script>
+    <script src="~/js/select2.min.js"></script>
     <script>
         $(document).ready(function() {
 
@@ -188,7 +204,18 @@
                 format: "YYYY/MM/DD",
                 autoClose: true,
                 initialValue: false
-            });           
+            }); 
+            // $('#Asset_LocationID').select2({
+            //     placeholder: 'انتخاب محل استقرار',
+            //     allowClear: true,
+            //     width: '100%'
+            // });
+            $('#PesonelID').select2({
+                placeholder: 'انتخاب  تحویل گیرنده',
+                allowClear: true,
+                width: '100%'
+            });
+            $("#Asset_CategoryID").change();
         });
         $("#Asset_CategoryID").change(async function(){
             

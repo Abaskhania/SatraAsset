@@ -23,16 +23,20 @@ namespace SatraAsset.Pages.Assets
 
         [BindProperty]
         public Dictionary<int, string?> PropertyValues { get; set; } = new();
+        [BindProperty]
+        public int? PesonelID { get; set; } 
 
         public SelectList AssetCategories { get; set; }
         public SelectList AssetLocations { get; set; }
+        public SelectList AssetRecipient { get; set; }
         public void OnGet()
         {
             PersianCalendar pc = new PersianCalendar();
             DateTime CurrentDate = DateTime.Now;
             Asset.PurchaseAt =EnglishDigitsToPersian( $"{pc.GetYear(CurrentDate)}/{pc.GetMonth(CurrentDate):00}/{pc.GetDayOfMonth(CurrentDate):00}");
             AssetCategories = new SelectList(_context.Categories.OrderBy(t=>t.Name), nameof(Category.Id), nameof(Category.Name));
-            AssetLocations = new SelectList(_context.ServiceLocations.OrderBy(s=>s.ParentID).ThenBy(s=>s.Id), nameof(ServiceLocation.Id), nameof(ServiceLocation.Name));          
+            AssetLocations = new SelectList(_context.ServiceLocations.OrderBy(s=>s.ParentID).ThenBy(s=>s.Id), nameof(ServiceLocation.Id), nameof(ServiceLocation.Name));
+            AssetRecipient = new SelectList(_context.Personels.OrderBy(s => s.Family), nameof(Personel.ID), nameof(Personel.FullName));
         }
 
         public async Task<IActionResult> OnGetPropertiesAsync(int categoryid)
@@ -46,26 +50,33 @@ namespace SatraAsset.Pages.Assets
             {
                 AssetCategories = new SelectList(_context.Categories, nameof(Category.Id), nameof(Category.Name),Asset.CategoryID);
                 AssetLocations = new SelectList(_context.ServiceLocations.OrderBy(s => s.ParentID).ThenBy(s => s.Id), nameof(ServiceLocation.Id), nameof(ServiceLocation.Name),Asset.LocationID);
-
+                AssetRecipient = new SelectList(_context.Personels.OrderBy(s => s.Family), nameof(Personel.ID), nameof(Personel.FullName), PesonelID);
                 return Page();
             }
             if (_context.Assets.Any(a => a.AssetCode == Asset.AssetCode & a.Status==AssetStatus.Active & a.IsValid==true))
             {
                 AssetCategories = new SelectList(_context.Categories, nameof(Category.Id), nameof(Category.Name), Asset.CategoryID);
                 AssetLocations = new SelectList(_context.ServiceLocations.OrderBy(s => s.ParentID).ThenBy(s => s.Id), nameof(ServiceLocation.Id), nameof(ServiceLocation.Name), Asset.LocationID);
+                AssetRecipient = new SelectList(_context.Personels.OrderBy(s => s.Family), nameof(Personel.ID), nameof(Personel.FullName), PesonelID);
                 ModelState.AddModelError("","شماره اموال تکراری است");
                 return Page();
             }
             PersianCalendar pc = new PersianCalendar();
             DateTime CurrentDate = DateTime.Now;
-            Asset.CreatedAt = $"{pc.GetYear(CurrentDate)}/{pc.GetMonth(CurrentDate):00}/{pc.GetDayOfMonth(CurrentDate):00}" + $" {pc.GetHour(CurrentDate):00}:{pc.GetMinute(CurrentDate):00}";
+            string CurrentDateSH = $"{pc.GetYear(CurrentDate)}/{pc.GetMonth(CurrentDate):00}/{pc.GetDayOfMonth(CurrentDate):00}";
+
+
+            Asset.CreatedAt = $"{pc.GetYear(CurrentDate)}/{pc.GetMonth(CurrentDate):00}/{pc.GetDayOfMonth(CurrentDate):00}" + $" {pc.GetHour(CurrentDate):00}:{pc.GetMinute(CurrentDate):00}"; ;
             Asset.CreatedUser = User.Identity.Name;
             if(!String.IsNullOrEmpty(Asset.PurchaseAt))
                 Asset.PurchaseAt =  PersianDigitsToEnglish(Asset.PurchaseAt);
             if (!String.IsNullOrEmpty(Asset.WarrantyExpiryAt))
                 Asset.WarrantyExpiryAt = PersianDigitsToEnglish(Asset.WarrantyExpiryAt);
 
-
+            if(PesonelID.HasValue)
+            {
+                this.Asset.AssetPersonels.Add(new AssetRecipient { PersonelId = PesonelID.Value, CreateUser = User.Identity!.Name!, CreateAt = CurrentDateSH, IsVerif = false,ReturnAt="" });
+            }
             _context.Assets.Add(Asset);
             await _context.SaveChangesAsync();
             foreach (var item in PropertyValues)
@@ -77,6 +88,44 @@ namespace SatraAsset.Pages.Assets
 
             return RedirectToPage("./Index");
         }
+        //public async Task<IActionResult> OnPostRecipientAsync()
+        //{
+        //    if (!ModelState.IsValid)
+        //    {
+        //        AssetCategories = new SelectList(_context.Categories, nameof(Category.Id), nameof(Category.Name), Asset.CategoryID);
+        //        AssetLocations = new SelectList(_context.ServiceLocations.OrderBy(s => s.ParentID).ThenBy(s => s.Id), nameof(ServiceLocation.Id), nameof(ServiceLocation.Name), Asset.LocationID);
+        //        AssetRecipient = new SelectList(_context.Personels.OrderBy(s => s.Family), nameof(Personel.ID), nameof(Personel.FullName), PesonelID);
+        //        return Page();
+        //    }
+        //    if (_context.Assets.Any(a => a.AssetCode == Asset.AssetCode & a.Status == AssetStatus.Active & a.IsValid == true))
+        //    {
+        //        AssetCategories = new SelectList(_context.Categories, nameof(Category.Id), nameof(Category.Name), Asset.CategoryID);
+        //        AssetLocations = new SelectList(_context.ServiceLocations.OrderBy(s => s.ParentID).ThenBy(s => s.Id), nameof(ServiceLocation.Id), nameof(ServiceLocation.Name), Asset.LocationID);
+        //        AssetRecipient = new SelectList(_context.Personels.OrderBy(s => s.Family), nameof(Personel.ID), nameof(Personel.FullName), PesonelID);
+        //        ModelState.AddModelError("", "شماره اموال تکراری است");
+        //        return Page();
+        //    }
+        //    PersianCalendar pc = new PersianCalendar();
+        //    DateTime CurrentDate = DateTime.Now;
+        //    Asset.CreatedAt = $"{pc.GetYear(CurrentDate)}/{pc.GetMonth(CurrentDate):00}/{pc.GetDayOfMonth(CurrentDate):00}" + $" {pc.GetHour(CurrentDate):00}:{pc.GetMinute(CurrentDate):00}";
+        //    Asset.CreatedUser = User.Identity.Name;
+        //    if (!String.IsNullOrEmpty(Asset.PurchaseAt))
+        //        Asset.PurchaseAt = PersianDigitsToEnglish(Asset.PurchaseAt);
+        //    if (!String.IsNullOrEmpty(Asset.WarrantyExpiryAt))
+        //        Asset.WarrantyExpiryAt = PersianDigitsToEnglish(Asset.WarrantyExpiryAt);
+
+
+        //    _context.Assets.Add(Asset);
+        //    await _context.SaveChangesAsync();
+        //    foreach (var item in PropertyValues)
+        //    {
+        //        if (item.Value != null)
+        //            Asset.AssetProperties.Add(new AssetPropertyValue { AssetPropertyId = item.Key, Value = PersianDigitsToEnglish(item.Value) });
+        //    }
+        //    await _context.SaveChangesAsync();
+
+        //    return RedirectToPage("./Details",new {id=Asset.Id });
+        //}
         private static string PersianDigitsToEnglish(string input)
         {
             
