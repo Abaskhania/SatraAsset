@@ -28,7 +28,7 @@
     .menu-card::before {
         content: "";
         position: absolute;
-        inset: 0 auto 0 0;
+        inset: 0 0 0 auto;
         width: 5px;
         background: linear-gradient(180deg, #0d6efd, #6610f2);
         border-radius: 20px 0 0 20px;

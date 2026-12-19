@@ -26,11 +26,13 @@ namespace SatraAsset.Pages.Assets
             //    }).ToList();
 
             ReportCreateUser = _context.Assets
+                .Where(x=>x.IsValid==true)
                 .Join(_context.SatraUser, x => x.CreatedUser, y => y.Username, (x, y) => new { x, y })
-                .Join(_context.Personels, o => o.y.PersonelID, c => c.ID, (o, c) => new { o, c })
-                .GroupBy(t =>new { t.c.Family, t.c.Name })
+                .Join(_context.Personels, o => o.y.PersonelID, c => c.ID, (o, c) => new { o, c })                
+                .GroupBy(t =>new { t.c.Family, t.c.Name,t.o.y.Username })                
                 .Select(g => new CreateAssetDTO
                 {
+                    User= g.Key.Username,
                     username = g.Key.Family+ ' '+g.Key.Name,
                     Count = g.Count(),
                 }).ToList();
@@ -48,7 +50,7 @@ namespace SatraAsset.Pages.Assets
             ReportUpdatedUser = _context.Assets
                 .Join(_context.SatraUser, x => x.UpdatedUser, y => y.Username, (x, y) => new { x, y })
                 .Join(_context.Personels, o => o.y.PersonelID, c => c.ID, (o, c) => new { o, c })
-                .GroupBy(t => new { t.c.Family, t.c.Name })
+                .GroupBy(t => new { t.c.Family, t.c.Name,t.o.y.Username })
                 .Select(g => new CreateAssetDTO
                 {
                     username = g.Key.Family + ' ' + g.Key.Name,
@@ -64,6 +66,7 @@ namespace SatraAsset.Pages.Assets
     public class CreateAssetDTO
     {
         public string username { get; set; }
+        public string User { get; set; }
         public int Count { get; set; }
     }
     

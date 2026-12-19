@@ -58,6 +58,13 @@ namespace SatraAsset.Pages.Account
             if (uExists == null)
             {
                 SatraUser u = new SatraUser { Username = this.Input.Username, Password = GetBCryptHash(this.Input.Password), Role = "User" ,IsValid=true};
+                Personel p = _context.Personels.FirstOrDefault(t => t.ClerkID.ToString() == this.Input.Username);
+                if(p==null)
+                {
+                    ModelState.AddModelError("کاربر تکراری", "امکان ایجاد نام کاربری با مشخصات فوق وجود ندارد.");
+                    return Page();
+                }
+                u.Personel = p;
                 _context.SatraUser.Add(u);
                 _context.SaveChanges();
                 this.Result = "ثبت‌ نام با موفقیت انجام شد!";

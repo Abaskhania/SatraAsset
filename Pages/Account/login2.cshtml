@@ -2,6 +2,9 @@
 @model SatraAsset.Pages.Account.login2Model
 @{
 }
+@{
+    TempData.Keep("Captcha");
+}
 <br />
 <div class="row justify-content-center">
     <div class="col-md-5 col-lg-4">
@@ -35,7 +38,17 @@
                         <input type="checkbox" asp-for="RememberMe" class="form-check-input" >
                         <label class="form-check-label" asp-for="RememberMe">مرا به خاطر بسپار</label>
                     </div>
-
+                    <div class="mb-3">
+                        <table>
+                            <tr>
+                                <td><img class="form-control" src="@Model.Captcha.ImageData" alt="Captcha" /></td>
+                                <td>
+                                    <input type="text" name="CaptchaAnswer" class="form-control" />
+                                    @* <span style="color:red">@ViewData["Error"]</span> *@
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
                     <!-- دکمه ورود -->
                     <div class="d-grid">
 

@@ -53,7 +53,7 @@ namespace SatraAsset.Pages.Assets
             var query = _context.Assets
                 .Include(s=>s.Category)
                 .Include(s=>s.Location) 
-                .Include(s=>s.AssetPersonels)
+                //.Include(s=>s.AssetPersonels)
                 .Where(s=>s.IsValid==true)
                 .AsNoTracking()
                 .AsQueryable();
@@ -117,7 +117,7 @@ namespace SatraAsset.Pages.Assets
             var query = _context.Assets
                 .Include(s => s.Category)
                 .Include(s => s.Location)
-                .Include(s => s.AssetPersonels)
+                //.Include(s => s.AssetPersonels)
                 .Where(s => s.IsValid == true)
                 .AsNoTracking()
                 .AsQueryable();

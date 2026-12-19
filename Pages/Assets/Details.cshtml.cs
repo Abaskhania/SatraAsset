@@ -19,7 +19,7 @@ namespace SatraAsset.Pages.Assets
         [BindProperty]
         public Asset? Asset { get; set; } = new();
         [BindProperty]
-        public MyAssetCode? SelfDeclarationAsset { get; set; } = new();
+        public MyAssetCode? SelfDeclarationAsset { get; set; }
         [BindProperty]
         public string Pers_NCD { get; set; } = "";
         public SelectList? AssetCategories { get; set; }
@@ -65,7 +65,7 @@ namespace SatraAsset.Pages.Assets
                 AssetCategories = new SelectList(_context.Categories, nameof(Category.Id), nameof(Category.Name));
                 AssetLocations = new SelectList(_context.ServiceLocations.OrderBy(s => s.ParentID).ThenBy(s => s.Id), nameof(ServiceLocation.Id), nameof(ServiceLocation.Name));
                 AssetRecipient = new SelectList(_context.Personels.OrderBy(s => s.Family), nameof(Personel.ID), nameof(Personel.FullName));
-                
+                SelfDeclarationAsset = _context.MyAssetCodes.Include(t => t.Location).FirstOrDefault(t => t.AssetCode == this.Asset.AssetCode);
             }
             else
             {

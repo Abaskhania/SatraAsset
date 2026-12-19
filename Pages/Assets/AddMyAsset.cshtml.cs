@@ -68,7 +68,7 @@ namespace SatraAsset.Pages.Assets
             this.PersonelID = _context.SatraUser.FirstOrDefault(t => t.Username == User.Identity!.Name)!.PersonelID!.Value;
 
 
-            Asset _asset = _context.Assets.Include(t => t.AssetProperties).ThenInclude(t => t.AssetProperty).Include(t => t.AssetPersonels).ThenInclude(t => t.Personel).FirstOrDefault(t => t.AssetCode == this.AssetCode)!;
+            Asset _asset = _context.Assets.Include(t => t.AssetProperties).ThenInclude(t => t.AssetProperty).Include(t => t.AssetPersonels).ThenInclude(t => t.Personel).FirstOrDefault(t => t.AssetCode == this.AssetCode && t.Status==AssetStatus.Active && t.IsValid==true)!;
             if (_asset==null)
             {
                 //this.MyAssetCodes = _context.MyAssetCodes.Include(t => t.Location).Where(a => a.Username == User.Identity.Name).ToList();
@@ -110,20 +110,20 @@ namespace SatraAsset.Pages.Assets
                 .OrderByDescending(x => x.Id)
                 .ToList();
         }
-        public IActionResult OnGetDelete(int id)
-        {
-            AssetLocations = new SelectList(_context.ServiceLocations.OrderBy(s => s.Name), nameof(ServiceLocation.Id), nameof(ServiceLocation.Name));
-            MyAssetCode t=_context.MyAssetCodes.Find(id)!;
-            if (t != null)
-            {
-                _context.MyAssetCodes.Remove(t);
-                _context.SaveChanges();
-            }
+        //public IActionResult OnGetDelete(int id)
+        //{
+        //    //AssetLocations = new SelectList(_context.ServiceLocations.OrderBy(s => s.Name), nameof(ServiceLocation.Id), nameof(ServiceLocation.Name));
+        //    //MyAssetCode t=_context.MyAssetCodes.Find(id)!;
+        //    //if (t != null)
+        //    //{
+        //    //    _context.MyAssetCodes.Remove(t);
+        //    //    _context.SaveChanges();
+        //    //}
 
-            this.MyAssetCodes = _context.MyAssetCodes.Include(t => t.Location).Where(a => a.Username == User.Identity!.Name).ToList();
-            return Page();
+        //    //this.MyAssetCodes = _context.MyAssetCodes.Include(t => t.Location).Where(a => a.Username == User.Identity!.Name).ToList();
+        //    //return Page();
 
             
-        }
+        //}
     }
 }

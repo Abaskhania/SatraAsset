@@ -37,6 +37,7 @@
                 }
             </tbody>
         </table>
+        <p class="mt-3"><a href="AssetsByRecipient" class="btn btn-info">مشاهده فرم خود اظهاری افراد </a></p>
     </div>
     <div class="col-4 text-center">
         <h6>گزارش ثبت اموال به تفکیک کاربر</h6>
@@ -59,7 +60,9 @@
                     <tr>
 
                         <td class="form-label">
-                            @u.username
+                           <a asp-route-user="@u.User" asp-page="AssetsByUser">
+                                @u.username
+                            </a>
                         </td>
 
                         <td class="form-label">
